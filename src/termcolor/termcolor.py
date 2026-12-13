@@ -312,6 +312,20 @@ def colored(
     return result
 
 
+def status_label(
+    status: str, *, no_color: bool | None = None, force_color: bool | None = None
+) -> str:
+    """Format an OK, WARN or ERROR label using the terminal's color settings."""
+    colors = {"OK": "green", "WARN": "yellow", "ERROR": "red"}
+    label = status.strip().upper()
+    if label not in colors:
+        msg = "Expected OK, WARN or ERROR"
+        raise ValueError(msg)
+    return colored(
+        f"[{label}]", colors[label], no_color=no_color, force_color=force_color
+    )
+
+
 def cprint(
     text: object,
     color: str | tuple[int, int, int] | None = None,
